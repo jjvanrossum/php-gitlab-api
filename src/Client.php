@@ -22,6 +22,7 @@ use Gitlab\Api\Groups;
 use Gitlab\Api\GroupsBoards;
 use Gitlab\Api\GroupsEpics;
 use Gitlab\Api\GroupsHooks;
+use Gitlab\Api\GroupsIterations;
 use Gitlab\Api\GroupsMilestones;
 use Gitlab\Api\Integrations;
 use Gitlab\Api\IssueBoards;
@@ -176,6 +177,11 @@ class Client
     public function groupsHooks(): GroupsHooks
     {
         return new GroupsHooks($this);
+    }
+
+    public function groupsIterations(): GroupsIterations
+    {
+        return new GroupsIterations($this);
     }
 
     public function groupsMilestones(): GroupsMilestones
