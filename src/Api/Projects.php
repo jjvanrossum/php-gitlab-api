@@ -26,6 +26,7 @@ class Projects extends AbstractApi
      *
      *     @var bool               $archived                    limit by archived status
      *     @var string             $visibility                  limit by visibility public, internal, or private
+     *     @var string             $updated_after               limit by updated_after
      *     @var string             $order_by                    Return projects ordered by id, name, path, created_at, updated_at,
      *                                                          last_activity_at, repository_size, storage_size, packages_size or
      *                                                          wiki_size fields (default is created_at)
@@ -70,6 +71,9 @@ class Projects extends AbstractApi
         ;
         $resolver->setDefined('visibility')
             ->setAllowedValues('visibility', ['public', 'internal', 'private'])
+        ;
+        $resolver->setDefined('updated_after')
+            ->setAllowedTypes('updated_after', 'string')
         ;
         $orderBy = [
             'id', 'name', 'path', 'created_at', 'updated_at', 'last_activity_at',
@@ -1179,6 +1183,23 @@ class Projects extends AbstractApi
     public function deployment(int|string $project_id, int $deployment_id): mixed
     {
         return $this->get($this->getProjectPath($project_id, 'deployments/'.self::encodePath($deployment_id)));
+    }
+
+    public function releases(int|string $project_id, array $parameters = []): mixed
+    {
+        $resolver = $this->createOptionsResolver();
+
+        // Upstream supports DateTimeInterface in many places, but here we allow string timestamp for compatibility with local usage
+        $resolver->setDefined('updated_after')
+            ->setAllowedTypes('updated_after', 'string')
+        ;
+
+        return $this->get($this->getProjectPath($project_id, 'releases'), $resolver->resolve($parameters));
+    }
+
+    public function release(int|string $project_id, int $release_id): mixed
+    {
+        return $this->get($this->getProjectPath($project_id, 'releases/'.self::encodePath($release_id)));
     }
 
     public function addShare(int|string $project_id, array $parameters = []): mixed
