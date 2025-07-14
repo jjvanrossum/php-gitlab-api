@@ -260,6 +260,22 @@ class Issues extends AbstractApi
         return $this->get($this->getProjectPath($project_id, 'issues/'.self::encodePath($issue_iid)).'/resource_iteration_events/'.self::encodePath($resource_iteration_event_id));
     }
 
+    /**
+     * List resource weight events for an issue.
+     */
+    public function showResourceWeightEvents(int|string $project_id, int $issue_iid): mixed
+    {
+        return $this->get($this->getProjectPath($project_id, 'issues/'.self::encodePath($issue_iid)).'/resource_weight_events');
+    }
+
+    /**
+     * Get a single resource weight event.
+     */
+    public function showResourceWeightEvent(int|string $project_id, int $issue_iid, int $resource_iteration_event_id): mixed
+    {
+        return $this->get($this->getProjectPath($project_id, 'issues/'.self::encodePath($issue_iid)).'/resource_weight_events/'.self::encodePath($resource_iteration_event_id));
+    }
+
     protected function createOptionsResolver(): OptionsResolver
     {
         $resolver = parent::createOptionsResolver();

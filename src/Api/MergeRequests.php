@@ -245,6 +245,8 @@ class MergeRequests extends AbstractApi
             ->setAllowedTypes('target_branch', 'string')
         ;
         $resolver->setDefined('updated_after')
+//            ->setAllowedTypes('updated_after', \DateTimeInterface::class)
+//            ->setNormalizer('updated_after', $datetimeNormalizer)
         ;
         $resolver->setDefined('updated_before')
             ->setAllowedTypes('updated_before', \DateTimeInterface::class)
@@ -763,6 +765,11 @@ class MergeRequests extends AbstractApi
     public function closesIssues(int|string $project_id, int $mr_iid): mixed
     {
         return $this->get($this->getProjectPath($project_id, 'merge_requests/'.self::encodePath($mr_iid).'/closes_issues'));
+    }
+
+    public function relatedIssues(int|string $project_id, int $mr_iid): mixed
+    {
+        return $this->get($this->getProjectPath($project_id, 'merge_requests/'.self::encodePath($mr_iid).'/related_issues'));
     }
 
     public function approvals(int|string $project_id, int $mr_iid): mixed
